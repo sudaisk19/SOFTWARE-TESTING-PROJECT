@@ -1,0 +1,17 @@
+{
+  "validSearch": {
+    "name": "Paul"
+  },
+  "invalidSearch": {
+    "name": "ZZNOTEXIST999",
+    "employeeId": "ZZNOEXIST"
+  },
+  "newEmployee": {
+    "firstName": "AutoTest",
+    "lastName": "Playwright",
+    "employeeId": "EMP9901"
+  },
+  "editTarget": {
+    "name": "Paul"
+  }
+}

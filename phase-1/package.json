@@ -1,0 +1,19 @@
+{
+  "name": "orangehrm-phase1",
+  "version": "1.0.0",
+  "description": "OrangeHRM Playwright automation - Phase 1: Basic + Data-Driven",
+  "scripts": {
+    "test": "npx playwright test --project=chromium",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:headed": "npx playwright test --project=chromium --headed",
+    "test:login": "npx playwright test --project=chromium tests/login.spec.js",
+    "test:dashboard": "npx playwright test --project=chromium tests/dashboard.spec.js",
+    "test:employee": "npx playwright test --project=chromium tests/employee.spec.js",
+    "test:leave": "npx playwright test --project=chromium tests/leave.spec.js",
+    "test:admin": "npx playwright test --project=chromium tests/admin.spec.js",
+    "report": "npx playwright show-report playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "validAdmin": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "invalidUsername": {
+    "username": "wronguser123",
+    "password": "admin123"
+  },
+  "invalidPassword": {
+    "username": "Admin",
+    "password": "wrongpass999"
+  },
+  "emptyUsername": {
+    "username": "",
+    "password": "admin123"
+  },
+  "emptyPassword": {
+    "username": "Admin",
+    "password": ""
+  },
+  "emptyBoth": {
+    "username": "",
+    "password": ""
+  },
+  "newSystemUser": {
+    "role": "ESS",
+    "employeeName": "Amelia",
+    "status": "Enabled",
+    "username": "autotest_ess_01",
+    "password": "Test@12345",
+    "confirmPassword": "Test@12345"
+  },
+  "duplicateUsername": {
+    "username": "Admin"
+  }
+}
