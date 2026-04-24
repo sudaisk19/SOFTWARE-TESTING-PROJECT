@@ -1,0 +1,20 @@
+{
+  "validAdmin": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "invalidCredentials": [
+    { "username": "wronguser123", "password": "admin123" },
+    { "username": "Admin",        "password": "wrongpass999" },
+    { "username": "wrongboth",    "password": "wrongboth" }
+  ],
+  "newSystemUser": {
+    "role": "ESS",
+    "employeeName": "Paul",
+    "status": "Enabled",
+    "username": "autotest_ess_01",
+    "password": "Test@12345",
+    "confirmPassword": "Test@12345"
+  },
+  "duplicateUsername": "Admin"
+}

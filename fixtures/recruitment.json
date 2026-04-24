@@ -1,0 +1,13 @@
+{
+  "newVacancy": {
+    "jobTitle": "Software Engineer",
+    "vacancyName": "SE-Auto-Test",
+    "positions": "2",
+    "hiringManagerSearch": "a"
+  },
+  "newCandidate": {
+    "firstName": "CandFirst",
+    "lastName": "CandLast",
+    "email": "cand@autotest.com"
+  }
+}

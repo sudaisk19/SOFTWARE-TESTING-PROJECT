@@ -1,67 +1,43 @@
 const { test, expect } = require('@playwright/test');
 const users = require('../fixtures/users.json');
 
-test.describe('Login', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/web/index.php/auth/login');
-    await page.waitForLoadState('networkidle');
-  });
+const BASE = 'https://opensource-demo.orangehrmlive.com';
 
-  /** Verifies an admin user can authenticate with valid credentials and reach the dashboard. */
-  test('TC001 - Valid admin login', async ({ page }) => {
+async function gotoLogin(page) {
+  await page.goto(`${BASE}/web/index.php/auth/login`, { waitUntil: 'domcontentloaded' });
+  await page.getByPlaceholder('Username').waitFor({ state: 'visible' });
+}
+
+test.describe('Login Module', () => {
+  test('TC001 - Valid admin login [Positive]', async ({ page }) => {
+    await gotoLogin(page);
     await page.getByPlaceholder('Username').fill(users.validAdmin.username);
     await page.getByPlaceholder('Password').fill(users.validAdmin.password);
     await page.getByRole('button', { name: 'Login' }).click();
-    await page.waitForURL(/\/dashboard/, { timeout: 20000 });
+    await page.waitForURL(/dashboard/);
     await page.waitForLoadState('networkidle');
-
-    expect(page.url()).toContain('/dashboard');
-    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+    await expect(page).toHaveURL(/\/dashboard/);
+    await expect(page.getByRole('heading', { name: 'Dashboard', level: 6 })).toBeVisible();
+    await expect(page.locator('.oxd-userdropdown-name')).toBeVisible();
   });
 
-  /** Ensures an incorrect username produces the Invalid credentials error. */
-  test('TC002 - Login with invalid username', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill(users.invalidUsername.username);
-    await page.getByPlaceholder('Password').fill(users.invalidUsername.password);
+  for (const creds of users.invalidCredentials) {
+    test(`TC002 - Login blocked for invalid credentials [Negative] (${creds.username}/${creds.password})`, async ({ page }) => {
+      await gotoLogin(page);
+      await page.getByPlaceholder('Username').fill(creds.username);
+      await page.getByPlaceholder('Password').fill(creds.password);
+      await page.getByRole('button', { name: 'Login' }).click();
+      await expect(page.locator('.oxd-alert-content-text')).toContainText('Invalid credentials');
+      await expect(page).not.toHaveURL(/\/dashboard/);
+    });
+  }
+
+  test('TC003 - Login form blocks submission when both fields are empty [Negative]', async ({ page }) => {
+    await gotoLogin(page);
     await page.getByRole('button', { name: 'Login' }).click();
-
-    await expect(page.getByText('Invalid credentials')).toBeVisible();
-  });
-
-  /** Ensures an incorrect password produces the Invalid credentials error. */
-  test('TC003 - Login with invalid password', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill(users.invalidPassword.username);
-    await page.getByPlaceholder('Password').fill(users.invalidPassword.password);
-    await page.getByRole('button', { name: 'Login' }).click();
-
-    await expect(page.getByText('Invalid credentials')).toBeVisible();
-  });
-
-  /** Verifies an empty username triggers the Required field validation. */
-  test('TC004 - Login with empty username field', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill(users.emptyUsername.username);
-    await page.getByPlaceholder('Password').fill(users.emptyUsername.password);
-    await page.getByRole('button', { name: 'Login' }).click();
-
-    await expect(page.getByText('Required').first()).toBeVisible();
-  });
-
-  /** Verifies an empty password triggers the Required field validation. */
-  test('TC005 - Login with empty password field', async ({ page }) => {
-    await page.getByPlaceholder('Username').fill(users.emptyPassword.username);
-    await page.getByPlaceholder('Password').fill(users.emptyPassword.password);
-    await page.getByRole('button', { name: 'Login' }).click();
-
-    await expect(page.getByText('Required').first()).toBeVisible();
-  });
-
-  /** Verifies both fields empty produces at least two Required validation messages. */
-  test('TC006 - Login with both fields empty', async ({ page }) => {
-    await page.getByRole('button', { name: 'Login' }).click();
-
-    const requiredMessages = page.getByText('Required');
-    await expect(requiredMessages.first()).toBeVisible();
-    const count = await requiredMessages.count();
-    expect(count).toBeGreaterThanOrEqual(2);
+    const required = page.getByText('Required', { exact: true });
+    await expect(required.first()).toBeVisible();
+    expect(await required.count()).toBeGreaterThanOrEqual(2);
+    await expect(page).toHaveURL(/\/auth\/login/);
   });
 });

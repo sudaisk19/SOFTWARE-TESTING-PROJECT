@@ -1,0 +1,196 @@
+- generic [ref=e3]:
+  - generic:
+    - complementary [ref=e4]:
+      - navigation "Sidepanel" [ref=e5]:
+        - generic [ref=e6]:
+          - link "client brand banner" [ref=e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=e9]
+          - text: 
+        - generic [ref=e10]:
+          - generic [ref=e11]:
+            - generic [ref=e12]:
+              - textbox "Search" [ref=e15]
+              - button "" [ref=e16] [cursor=pointer]:
+                - generic [ref=e17]: 
+            - separator [ref=e18]
+          - list [ref=e19]:
+            - listitem [ref=e20]:
+              - link "Admin" [ref=e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+                - generic [ref=e24]: Admin
+            - listitem [ref=e25]:
+              - link "PIM" [ref=e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+                - generic [ref=e40]: PIM
+            - listitem [ref=e41]:
+              - link "Leave" [ref=e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+                - generic [ref=e45]: Leave
+            - listitem [ref=e46]:
+              - link "Time" [ref=e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+                - generic [ref=e53]: Time
+            - listitem [ref=e54]:
+              - link "Recruitment" [ref=e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+                - generic [ref=e61]: Recruitment
+            - listitem [ref=e62]:
+              - link "My Info" [ref=e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+                - generic [ref=e69]: My Info
+            - listitem [ref=e70]:
+              - link "Performance" [ref=e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+                - generic [ref=e79]: Performance
+            - listitem [ref=e80]:
+              - link "Dashboard" [ref=e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+                - generic [ref=e84]: Dashboard
+            - listitem [ref=e85]:
+              - link "Directory" [ref=e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+                - generic [ref=e89]: Directory
+            - listitem [ref=e90]:
+              - link "Maintenance" [ref=e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+                - generic [ref=e95]: Maintenance
+            - listitem [ref=e96]:
+              - link "Claim" [ref=e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+                - img [ref=e100]
+                - generic [ref=e104]: Claim
+            - listitem [ref=e105]:
+              - link "Buzz" [ref=e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+                - generic [ref=e109]: Buzz
+    - banner [ref=e110]:
+      - generic [ref=e111]:
+        - generic [ref=e112]:
+          - text: 
+          - heading "Directory" [level=6] [ref=e114]
+        - link "Upgrade" [ref=e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=e117] [cursor=pointer]: Upgrade
+        - list [ref=e123]:
+          - listitem [ref=e124]:
+            - generic [ref=e125] [cursor=pointer]:
+              - img "profile picture" [ref=e126]
+              - paragraph [ref=e127]: Tester keGcR43nSkNnLJSFnMZaDdgON1
+              - generic [ref=e128]: 
+      - navigation "Topbar Menu" [ref=e130]:
+        - list [ref=e131]:
+          - button "" [ref=e133] [cursor=pointer]:
+            - generic [ref=e134]: 
+  - generic [ref=e135]:
+    - generic [ref=e137]:
+      - generic [ref=e138]:
+        - generic [ref=e139]:
+          - heading "Directory" [level=5] [ref=e141]
+          - button "" [ref=e144] [cursor=pointer]:
+            - generic [ref=e145]: 
+        - separator [ref=e146]
+        - generic [ref=e148]:
+          - generic [ref=e150]:
+            - generic [ref=e152]:
+              - generic [ref=e154]: Employee Name
+              - textbox "Type for hints..." [ref=e158]
+            - generic [ref=e160]:
+              - generic [ref=e162]: Job Title
+              - generic [ref=e165] [cursor=pointer]:
+                - generic [ref=e166]: "-- Select --"
+                - generic [ref=e168]: 
+            - generic [ref=e170]:
+              - generic [ref=e172]: Location
+              - generic [ref=e175] [cursor=pointer]:
+                - generic [ref=e176]: "-- Select --"
+                - generic [ref=e178]: 
+          - separator [ref=e179]
+          - generic [ref=e180]:
+            - button "Reset" [ref=e181] [cursor=pointer]
+            - button "Search" [ref=e182] [cursor=pointer]
+      - generic [ref=e184]:
+        - generic [ref=e187]: (214) Records Found
+        - generic [ref=e189]:
+          - generic [ref=e191] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e192]: Fernando hoo Alonso
+            - img "Profile Picture" [ref=e194]
+            - text: 
+          - generic [ref=e196] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e197]: Ollie hoo Berman
+            - img "Profile Picture" [ref=e199]
+            - text: 
+          - generic [ref=e201] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e202]: Pierre hoo Gasly
+            - img "Profile Picture" [ref=e204]
+            - text: 
+          - generic [ref=e206] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e207]: Lewis hoo Hamilton
+            - img "Profile Picture" [ref=e209]
+            - text: 
+          - generic [ref=e211] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e212]: Nico hoo Hulkenberg
+            - img "Profile Picture" [ref=e214]
+            - text: 
+          - generic [ref=e216] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e217]: Liam hoo Lawson
+            - img "Profile Picture" [ref=e219]
+            - text: 
+          - generic [ref=e221] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e222]: Lando hoo Norris
+            - img "Profile Picture" [ref=e224]
+            - text: 
+          - generic [ref=e226] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e227]: Logan hoo Sargeant
+            - img "Profile Picture" [ref=e229]
+            - text: 
+          - generic [ref=e231] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e232]: A8DCo 4Ys 010Z
+            - img "Profile Picture" [ref=e234]
+            - text: 
+          - generic [ref=e236] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e237]: yedghjb1 ru84 90jsnd
+            - img "Profile Picture" [ref=e239]
+            - text: 
+          - generic [ref=e241] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e242]: a 三 a
+            - img "Profile Picture" [ref=e244]
+            - text: 
+          - generic [ref=e246] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e247]: Ranga Akunuri
+            - img "Profile Picture" [ref=e249]
+            - text: 
+          - generic [ref=e251] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e252]: Timothy Lewis Amiano
+            - img "Profile Picture" [ref=e254]
+            - text: 
+          - generic [ref=e256] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=e257]: Peter Mac Anderson
+            - img "Profile Picture" [ref=e259]
+            - paragraph [ref=e260]: Chief Financial Officer
+            - generic [ref=e261]:
+              - generic [ref=e262]: 
+              - generic [ref=e263]:
+                - paragraph [ref=e264]: Administration
+                - paragraph [ref=e265]: New York Sales Office
+    - generic [ref=e267]:
+      - paragraph [ref=e268]: OrangeHRM OS 5.8
+      - paragraph [ref=e269]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=e270] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.

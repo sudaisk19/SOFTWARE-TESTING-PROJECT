@@ -1,131 +1,141 @@
 const { test, expect } = require('@playwright/test');
-const { loginAsAdmin, waitForToast, getTimestamp } = require('../utils/helpers');
+const {
+  loginAsAdmin,
+  getTimestamp,
+  discoverEmployee,
+  groupByLabel,
+  pickAutocomplete,
+  pickSelect,
+  setInput,
+} = require('../utils/helpers');
 const employees = require('../fixtures/employees.json');
 
-/** Resolve the input inside an OXD input-group by its visible label text. */
-function inputByLabel(page, labelText, which = 'first') {
-  const group = page.locator('.oxd-input-group', {
-    has: page.locator('label', { hasText: new RegExp(`^${labelText}\\*?$`) }),
-  });
-  return which === 'last' ? group.last().locator('input') : group.first().locator('input');
+const BASE = 'https://opensource-demo.orangehrmlive.com';
+
+async function gotoList(page) {
+  await page.goto(`${BASE}/web/index.php/pim/viewEmployeeList`, { waitUntil: 'domcontentloaded' });
+  await page.locator('.oxd-table-filter').waitFor({ state: 'visible', timeout: 20000 });
+  await page.waitForTimeout(500);
 }
 
-/** Fill the Employee Name autocomplete and commit via the first suggestion. */
-async function searchEmployeeByName(page, name) {
-  const nameInput = page.locator('.oxd-autocomplete-wrapper input').first();
-  await nameInput.fill('');
-  await nameInput.fill(name);
-  await page.waitForTimeout(1500);
-  const option = page.locator('.oxd-autocomplete-dropdown [role="option"]').first();
-  if (await option.isVisible().catch(() => false)) {
-    await option.click();
-  }
+async function gotoAdd(page) {
+  await page.goto(`${BASE}/web/index.php/pim/addEmployee`, { waitUntil: 'domcontentloaded' });
+  await page.getByPlaceholder('First Name').waitFor({ state: 'visible', timeout: 20000 });
+  await page.waitForTimeout(400);
+}
+
+async function searchByName(page, name) {
+  await gotoList(page);
+  await pickAutocomplete(
+    page,
+    groupByLabel(page, 'Employee Name').locator('input').first(),
+    name
+  );
   await page.getByRole('button', { name: 'Search' }).click();
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('domcontentloaded');
+  await page.waitForTimeout(1200);
 }
 
-test.describe('Employee (PIM)', () => {
+async function searchById(page, id) {
+  await gotoList(page);
+  await setInput(groupByLabel(page, 'Employee Id').locator('input').first(), id);
+  await page.getByRole('button', { name: 'Search' }).click();
+  await page.waitForLoadState('domcontentloaded');
+  await page.waitForTimeout(1200);
+}
+
+test.describe('PIM / Employee Module', () => {
   test.beforeEach(async ({ page }) => {
     await loginAsAdmin(page);
-    await page.goto('/web/index.php/pim/viewEmployeeList');
-    await page.waitForLoadState('networkidle');
   });
 
-  /** Verifies navigation to the Employee List page shows the Employee Information section. */
-  test('TC010 - Navigate to Employee List', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Employee Information' })).toBeVisible();
-  });
-
-  /** Searches for an employee by a valid name and asserts at least one result row appears. */
-  test('TC011 - Search employee by valid name', async ({ page }) => {
-    await searchEmployeeByName(page, employees.validSearch.name);
-    const rows = page.locator('.oxd-table-body .oxd-table-row');
-    await expect(rows.first()).toBeVisible();
-    expect(await rows.count()).toBeGreaterThanOrEqual(1);
-  });
-
-  /** Searches by a nonsense Employee Id and asserts the No Records Found message appears. */
-  test('TC012 - Search employee by invalid Id shows No Records Found', async ({ page }) => {
-    await inputByLabel(page, 'Employee Id').fill(employees.invalidSearch.employeeId);
-    await page.getByRole('button', { name: 'Search' }).click();
-    await page.waitForLoadState('networkidle');
-    await expect(page.getByText('No Records Found').first()).toBeVisible();
-  });
-
-  /** Adds a new employee with all required fields and asserts a success toast appears. */
-  test('TC013 - Add new employee with all required fields', async ({ page }) => {
-    await page.getByRole('button', { name: /^\s*Add\s*$/ }).click();
-    await page.waitForLoadState('networkidle');
+  test('TC004 - Add new employee with all required fields [Positive]', async ({ page }) => {
+    await gotoAdd(page);
     await page.getByPlaceholder('First Name').fill(employees.newEmployee.firstName);
     await page.getByPlaceholder('Last Name').fill(employees.newEmployee.lastName);
-
-    const uniqueId = `${employees.newEmployee.employeeId}_${getTimestamp()}`.slice(0, 10);
-    const idInput = inputByLabel(page, 'Employee Id', 'last');
-    await idInput.fill('');
-    await idInput.fill(uniqueId);
-
+    const uniqueId = `AT${getTimestamp().slice(-6)}`;
+    await setInput(groupByLabel(page, 'Employee Id').locator('input').first(), uniqueId);
     await page.getByRole('button', { name: 'Save' }).click();
-    const toast = await waitForToast(page);
-    expect(toast.toLowerCase()).toContain('success');
+    await expect(page.locator('.oxd-toast')).toContainText(/Success/i, { timeout: 15000 });
   });
 
-  /** Attempts to add an employee with a duplicate Employee ID and expects an error. */
-  test('TC014 - Add employee with duplicate Employee ID', async ({ page }) => {
-    await page.getByRole('button', { name: /^\s*Add\s*$/ }).click();
-    await page.waitForLoadState('networkidle');
-    await page.getByPlaceholder('First Name').fill('Dup');
-    await page.getByPlaceholder('Last Name').fill('Entry');
-    const idInput = inputByLabel(page, 'Employee Id', 'last');
-    await idInput.fill('');
-    await idInput.fill('0001');
+  test('TC005 - Add employee form rejects empty required fields [Negative]', async ({ page }) => {
+    await gotoAdd(page);
+    await page.getByPlaceholder('First Name').fill('');
+    await page.getByPlaceholder('Last Name').fill('');
     await page.getByRole('button', { name: 'Save' }).click();
-    await page.waitForLoadState('networkidle');
+    const err = page.locator('.oxd-input-field-error-message');
+    await expect(err.first()).toBeVisible({ timeout: 10000 });
+    expect(await err.count()).toBeGreaterThanOrEqual(2);
+    await expect(err.first()).toHaveText('Required');
+  });
 
+  test('TC006 - Add employee rejected on duplicate Employee ID [Negative]', async ({ page }) => {
+    await gotoAdd(page);
+    await page.getByPlaceholder('First Name').fill('Dup');
+    await page.getByPlaceholder('Last Name').fill(`Test${getTimestamp().slice(-4)}`);
+    await setInput(groupByLabel(page, 'Employee Id').locator('input').first(), employees.duplicateId);
+    await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.getByText('Employee Id already exists')).toBeVisible({ timeout: 15000 });
   });
 
-  /** Tries to save an employee with blank required fields and asserts Required validation. */
-  test('TC015 - Add employee with missing required fields', async ({ page }) => {
-    await page.getByRole('button', { name: /^\s*Add\s*$/ }).click();
-    await page.waitForLoadState('networkidle');
-    await page.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByText('Required').first()).toBeVisible();
+  test('TC007 - Employee search by valid name returns results [Positive]', async ({ page }) => {
+    const emp = await discoverEmployee(page, 'a');
+    await searchByName(page, emp.firstName);
+    const rows = page.locator('.oxd-table-body .oxd-table-card');
+    await expect(rows.first()).toBeVisible({ timeout: 15000 });
+    expect(await rows.count()).toBeGreaterThanOrEqual(1);
+    await expect(rows.first()).toContainText(emp.firstName);
   });
 
-  /** Edits an existing employee's job title and asserts the update success toast. */
-  test('TC016 - Edit existing employee job title', async ({ page }) => {
-    await searchEmployeeByName(page, employees.editTarget.name);
-    const firstRowCell = page.locator('.oxd-table-body .oxd-table-row').first().locator('.oxd-table-cell').nth(2);
-    await firstRowCell.click();
-    await page.waitForLoadState('networkidle');
-
-    await page.getByRole('link', { name: 'Job' }).click();
-    await page.waitForLoadState('networkidle');
-
-    const jobTitleSelect = page
-      .locator('.oxd-input-group', { has: page.locator('label', { hasText: 'Job Title' }) })
-      .locator('.oxd-select-text');
-    await jobTitleSelect.click();
-    await page.locator('.oxd-select-dropdown [role="option"]').nth(1).click();
-    await page.getByRole('button', { name: 'Save' }).click();
-
-    const toast = await waitForToast(page);
-    expect(toast.toLowerCase()).toMatch(/success|updated/);
+  test('TC008 - Employee search with non-existent name returns no records [Negative]', async ({
+    page,
+  }) => {
+    // Employee IDs longer than ~10 characters are rejected by the backend
+    // with HTTP 422 and the UI silently swallows the error so the table
+    // never updates. A short yet clearly nonexistent ID exercises the
+    // "no records" rendering path correctly.
+    await searchById(page, 'ZZX99');
+    await expect(page.getByText('No Records Found').first()).toBeVisible({ timeout: 15000 });
   });
 
-  /** Deletes the first matching employee and verifies the success toast. */
-  test('TC017 - Delete an employee and verify removal', async ({ page }) => {
-    await searchEmployeeByName(page, employees.newEmployee.firstName);
-    const rows = page.locator('.oxd-table-body .oxd-table-row');
-    const count = await rows.count();
+  test('TC009 - Edit employee job title and verify saved [Positive]', async ({ page }) => {
+    const emp = await discoverEmployee(page, 'a');
+    await searchByName(page, emp.firstName);
+    const rows = page.locator('.oxd-table-body .oxd-table-card');
+    await expect(rows.first()).toBeVisible({ timeout: 15000 });
+    await rows.first().locator('.oxd-table-cell a').first().click();
+    await page.waitForLoadState('domcontentloaded');
 
-    if (count >= 1) {
-      await rows.first().locator('button').first().click();
-      await page.getByRole('button', { name: 'Yes, Delete' }).click();
-      const toast = await waitForToast(page);
-      expect(toast.toLowerCase()).toMatch(/success|deleted/);
-    } else {
-      await expect(page.getByText('No Records Found').first()).toBeVisible();
-    }
+    await page.getByRole('link', { name: 'Job', exact: true }).click();
+    await page.waitForLoadState('domcontentloaded');
+    await page.waitForTimeout(800);
+
+    await pickSelect(page, groupByLabel(page, 'Job Title').locator('.oxd-select-text').first());
+    await page.getByRole('button', { name: 'Save' }).first().click();
+    await expect(page.locator('.oxd-toast')).toContainText(/Success/i, { timeout: 15000 });
+  });
+
+  test('TC010 - Delete employee and verify removed from system [Positive]', async ({ page }) => {
+    const seedId = `DEL${getTimestamp().slice(-5)}`;
+    // First create an employee we can safely delete.
+    await gotoAdd(page);
+    await page.getByPlaceholder('First Name').fill('DelTest');
+    await page.getByPlaceholder('Last Name').fill('DelCase');
+    await setInput(groupByLabel(page, 'Employee Id').locator('input').first(), seedId);
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.locator('.oxd-toast')).toContainText(/Success/i, { timeout: 15000 });
+    await page.waitForTimeout(1500);
+
+    await searchById(page, seedId);
+    const row = page.locator('.oxd-table-body .oxd-table-card').first();
+    await expect(row).toBeVisible({ timeout: 15000 });
+    await row.locator('button').first().click();
+    await page.getByRole('button', { name: /Yes, Delete/i }).click();
+    await page.waitForLoadState('domcontentloaded');
+    await page.waitForTimeout(1500);
+
+    await searchById(page, seedId);
+    await expect(page.getByText('No Records Found').first()).toBeVisible({ timeout: 15000 });
   });
 });

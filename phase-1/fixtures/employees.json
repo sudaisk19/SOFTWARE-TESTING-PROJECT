@@ -1,17 +1,11 @@
 {
-  "validSearch": {
-    "name": "Paul"
-  },
-  "invalidSearch": {
-    "name": "ZZNOTEXIST999",
-    "employeeId": "ZZNOEXIST"
-  },
   "newEmployee": {
     "firstName": "AutoTest",
     "lastName": "Playwright",
     "employeeId": "EMP9901"
   },
-  "editTarget": {
-    "name": "Paul"
-  }
+  "validSearch": "Paul",
+  "invalidSearch": "ZZNOTEXIST999",
+  "editTarget": "Paul Collings",
+  "duplicateId": "0001"
 }

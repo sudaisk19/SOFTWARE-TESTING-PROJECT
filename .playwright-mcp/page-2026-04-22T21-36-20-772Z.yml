@@ -1,0 +1,386 @@
+- generic [ref=e3]:
+  - generic:
+    - complementary [ref=e4]:
+      - navigation "Sidepanel" [ref=e5]:
+        - generic [ref=e6]:
+          - link "client brand banner" [ref=e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=e9]
+          - text: 
+        - generic [ref=e10]:
+          - generic [ref=e11]:
+            - generic [ref=e12]:
+              - textbox "Search" [ref=e15]
+              - button "" [ref=e16] [cursor=pointer]:
+                - generic [ref=e17]: 
+            - separator [ref=e18]
+          - list [ref=e19]:
+            - listitem [ref=e20]:
+              - link "Admin" [ref=e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+                - generic [ref=e24]: Admin
+            - listitem [ref=e25]:
+              - link "PIM" [ref=e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+                - generic [ref=e40]: PIM
+            - listitem [ref=e41]:
+              - link "Leave" [ref=e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+                - generic [ref=e45]: Leave
+            - listitem [ref=e46]:
+              - link "Time" [ref=e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+                - generic [ref=e53]: Time
+            - listitem [ref=e54]:
+              - link "Recruitment" [ref=e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+                - generic [ref=e61]: Recruitment
+            - listitem [ref=e62]:
+              - link "My Info" [ref=e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+                - generic [ref=e69]: My Info
+            - listitem [ref=e70]:
+              - link "Performance" [ref=e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+                - generic [ref=e79]: Performance
+            - listitem [ref=e80]:
+              - link "Dashboard" [ref=e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+                - generic [ref=e84]: Dashboard
+            - listitem [ref=e85]:
+              - link "Directory" [ref=e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+                - generic [ref=e89]: Directory
+            - listitem [ref=e90]:
+              - link "Maintenance" [ref=e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+                - generic [ref=e95]: Maintenance
+            - listitem [ref=e96]:
+              - link "Claim" [ref=e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+                - img [ref=e100]
+                - generic [ref=e104]: Claim
+            - listitem [ref=e105]:
+              - link "Buzz" [ref=e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+                - generic [ref=e109]: Buzz
+    - banner [ref=e110]:
+      - generic [ref=e111]:
+        - generic [ref=e112]:
+          - text: 
+          - generic [ref=e113]:
+            - heading "Admin" [level=6] [ref=e114]
+            - heading "/ User Management" [level=6] [ref=e115]
+        - link "Upgrade" [ref=e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=e118] [cursor=pointer]: Upgrade
+        - list [ref=e124]:
+          - listitem [ref=e125]:
+            - generic [ref=e126] [cursor=pointer]:
+              - img "profile picture" [ref=e127]
+              - paragraph [ref=e128]: Test input Test input
+              - generic [ref=e129]: 
+      - navigation "Topbar Menu" [ref=e131]:
+        - list [ref=e132]:
+          - listitem [ref=e133] [cursor=pointer]:
+            - generic [ref=e134]:
+              - text: User Management
+              - generic [ref=e135]: 
+          - listitem [ref=e136] [cursor=pointer]:
+            - generic [ref=e137]:
+              - text: Job
+              - generic [ref=e138]: 
+          - listitem [ref=e139] [cursor=pointer]:
+            - generic [ref=e140]:
+              - text: Organization
+              - generic [ref=e141]: 
+          - listitem [ref=e142] [cursor=pointer]:
+            - generic [ref=e143]:
+              - text: More
+              - generic [ref=e144]: 
+          - button "" [ref=e146] [cursor=pointer]:
+            - generic [ref=e147]: 
+  - generic [ref=e148]:
+    - generic [ref=e150]:
+      - generic [ref=e151]:
+        - generic [ref=e152]:
+          - heading "System Users" [level=5] [ref=e154]
+          - button "" [ref=e157] [cursor=pointer]:
+            - generic [ref=e158]: 
+        - text:  
+      - generic [ref=e159]:
+        - button " Add" [ref=e161] [cursor=pointer]:
+          - generic [ref=e162]: 
+          - text: Add
+        - generic [ref=e163]:
+          - separator [ref=e164]
+          - generic [ref=e166]: (10) Records Found
+        - table [ref=e168]:
+          - rowgroup [ref=e169]:
+            - row "Employee Name Test input Test input   Username Admin User Role Admin Status Enabled" [ref=e171]:
+              - generic [ref=e172]:
+                - generic [ref=e173]:
+                  - cell "Employee Name Test input Test input" [ref=e175]:
+                    - generic [ref=e176]:
+                      - generic [ref=e177]: Employee Name
+                      - generic [ref=e178]: Test input Test input
+                  - cell " " [ref=e180]:
+                    - generic [ref=e181]:
+                      - button "" [ref=e182] [cursor=pointer]:
+                        - generic [ref=e183]: 
+                      - button "" [ref=e184] [cursor=pointer]:
+                        - generic [ref=e185]: 
+                - generic [ref=e186]:
+                  - cell "Username Admin" [ref=e187]:
+                    - generic [ref=e188]:
+                      - generic [ref=e189]: Username
+                      - generic [ref=e190]: Admin
+                  - cell "User Role Admin" [ref=e191]:
+                    - generic [ref=e192]:
+                      - generic [ref=e193]: User Role
+                      - generic [ref=e194]: Admin
+                  - cell "Status Enabled" [ref=e195]:
+                    - generic [ref=e196]:
+                      - generic [ref=e197]: Status
+                      - generic [ref=e198]: Enabled
+            - row "Employee Name Amelia Brown   Username brown.amelia User Role Admin Status Enabled" [ref=e200]:
+              - generic [ref=e201]:
+                - generic [ref=e202]:
+                  - cell "Employee Name Amelia Brown" [ref=e204]:
+                    - generic [ref=e205]:
+                      - generic [ref=e206]: Employee Name
+                      - generic [ref=e207]: Amelia Brown
+                  - cell " " [ref=e209]:
+                    - generic [ref=e210]:
+                      - button "" [ref=e211] [cursor=pointer]:
+                        - generic [ref=e212]: 
+                      - button "" [ref=e213] [cursor=pointer]:
+                        - generic [ref=e214]: 
+                - generic [ref=e215]:
+                  - cell "Username brown.amelia" [ref=e216]:
+                    - generic [ref=e217]:
+                      - generic [ref=e218]: Username
+                      - generic [ref=e219]: brown.amelia
+                  - cell "User Role Admin" [ref=e220]:
+                    - generic [ref=e221]:
+                      - generic [ref=e222]: User Role
+                      - generic [ref=e223]: Admin
+                  - cell "Status Enabled" [ref=e224]:
+                    - generic [ref=e225]:
+                      - generic [ref=e226]: Status
+                      - generic [ref=e227]: Enabled
+            - row "Employee Name Qwerty LName   Username FMLName User Role ESS Status Enabled" [ref=e229]:
+              - generic [ref=e230]:
+                - generic [ref=e231]:
+                  - cell "Employee Name Qwerty LName" [ref=e233]:
+                    - generic [ref=e234]:
+                      - generic [ref=e235]: Employee Name
+                      - generic [ref=e236]: Qwerty LName
+                  - cell " " [ref=e238]:
+                    - generic [ref=e239]:
+                      - button "" [ref=e240] [cursor=pointer]:
+                        - generic [ref=e241]: 
+                      - button "" [ref=e242] [cursor=pointer]:
+                        - generic [ref=e243]: 
+                - generic [ref=e244]:
+                  - cell "Username FMLName" [ref=e245]:
+                    - generic [ref=e246]:
+                      - generic [ref=e247]: Username
+                      - generic [ref=e248]: FMLName
+                  - cell "User Role ESS" [ref=e249]:
+                    - generic [ref=e250]:
+                      - generic [ref=e251]: User Role
+                      - generic [ref=e252]: ESS
+                  - cell "Status Enabled" [ref=e253]:
+                    - generic [ref=e254]:
+                      - generic [ref=e255]: Status
+                      - generic [ref=e256]: Enabled
+            - row "Employee Name FName LName   Username FMLName1 User Role ESS Status Enabled" [ref=e258]:
+              - generic [ref=e259]:
+                - generic [ref=e260]:
+                  - cell "Employee Name FName LName" [ref=e262]:
+                    - generic [ref=e263]:
+                      - generic [ref=e264]: Employee Name
+                      - generic [ref=e265]: FName LName
+                  - cell " " [ref=e267]:
+                    - generic [ref=e268]:
+                      - button "" [ref=e269] [cursor=pointer]:
+                        - generic [ref=e270]: 
+                      - button "" [ref=e271] [cursor=pointer]:
+                        - generic [ref=e272]: 
+                - generic [ref=e273]:
+                  - cell "Username FMLName1" [ref=e274]:
+                    - generic [ref=e275]:
+                      - generic [ref=e276]: Username
+                      - generic [ref=e277]: FMLName1
+                  - cell "User Role ESS" [ref=e278]:
+                    - generic [ref=e279]:
+                      - generic [ref=e280]: User Role
+                      - generic [ref=e281]: ESS
+                  - cell "Status Enabled" [ref=e282]:
+                    - generic [ref=e283]:
+                      - generic [ref=e284]: Status
+                      - generic [ref=e285]: Enabled
+            - row "Employee Name Jobin Sam   Username Jobinsam@6742 User Role ESS Status Enabled" [ref=e287]:
+              - generic [ref=e288]:
+                - generic [ref=e289]:
+                  - cell "Employee Name Jobin Sam" [ref=e291]:
+                    - generic [ref=e292]:
+                      - generic [ref=e293]: Employee Name
+                      - generic [ref=e294]: Jobin Sam
+                  - cell " " [ref=e296]:
+                    - generic [ref=e297]:
+                      - button "" [ref=e298] [cursor=pointer]:
+                        - generic [ref=e299]: 
+                      - button "" [ref=e300] [cursor=pointer]:
+                        - generic [ref=e301]: 
+                - generic [ref=e302]:
+                  - cell "Username Jobinsam@6742" [ref=e303]:
+                    - generic [ref=e304]:
+                      - generic [ref=e305]: Username
+                      - generic [ref=e306]: Jobinsam@6742
+                  - cell "User Role ESS" [ref=e307]:
+                    - generic [ref=e308]:
+                      - generic [ref=e309]: User Role
+                      - generic [ref=e310]: ESS
+                  - cell "Status Enabled" [ref=e311]:
+                    - generic [ref=e312]:
+                      - generic [ref=e313]: Status
+                      - generic [ref=e314]: Enabled
+            - row "Employee Name joker selvam   Username johnSel User Role Admin Status Enabled" [ref=e316]:
+              - generic [ref=e317]:
+                - generic [ref=e318]:
+                  - cell "Employee Name joker selvam" [ref=e320]:
+                    - generic [ref=e321]:
+                      - generic [ref=e322]: Employee Name
+                      - generic [ref=e323]: joker selvam
+                  - cell " " [ref=e325]:
+                    - generic [ref=e326]:
+                      - button "" [ref=e327] [cursor=pointer]:
+                        - generic [ref=e328]: 
+                      - button "" [ref=e329] [cursor=pointer]:
+                        - generic [ref=e330]: 
+                - generic [ref=e331]:
+                  - cell "Username johnSel" [ref=e332]:
+                    - generic [ref=e333]:
+                      - generic [ref=e334]: Username
+                      - generic [ref=e335]: johnSel
+                  - cell "User Role Admin" [ref=e336]:
+                    - generic [ref=e337]:
+                      - generic [ref=e338]: User Role
+                      - generic [ref=e339]: Admin
+                  - cell "Status Enabled" [ref=e340]:
+                    - generic [ref=e341]:
+                      - generic [ref=e342]: Status
+                      - generic [ref=e343]: Enabled
+            - row "Employee Name Mahmoud Osama   Username Mahmoud.Osama User Role ESS Status Enabled" [ref=e345]:
+              - generic [ref=e346]:
+                - generic [ref=e347]:
+                  - cell "Employee Name Mahmoud Osama" [ref=e349]:
+                    - generic [ref=e350]:
+                      - generic [ref=e351]: Employee Name
+                      - generic [ref=e352]: Mahmoud Osama
+                  - cell " " [ref=e354]:
+                    - generic [ref=e355]:
+                      - button "" [ref=e356] [cursor=pointer]:
+                        - generic [ref=e357]: 
+                      - button "" [ref=e358] [cursor=pointer]:
+                        - generic [ref=e359]: 
+                - generic [ref=e360]:
+                  - cell "Username Mahmoud.Osama" [ref=e361]:
+                    - generic [ref=e362]:
+                      - generic [ref=e363]: Username
+                      - generic [ref=e364]: Mahmoud.Osama
+                  - cell "User Role ESS" [ref=e365]:
+                    - generic [ref=e366]:
+                      - generic [ref=e367]: User Role
+                      - generic [ref=e368]: ESS
+                  - cell "Status Enabled" [ref=e369]:
+                    - generic [ref=e370]:
+                      - generic [ref=e371]: Status
+                      - generic [ref=e372]: Enabled
+            - row "Employee Name Latesha Pacocha   Username RKbBvfYjtM User Role ESS Status Enabled" [ref=e374]:
+              - generic [ref=e375]:
+                - generic [ref=e376]:
+                  - cell "Employee Name Latesha Pacocha" [ref=e378]:
+                    - generic [ref=e379]:
+                      - generic [ref=e380]: Employee Name
+                      - generic [ref=e381]: Latesha Pacocha
+                  - cell " " [ref=e383]:
+                    - generic [ref=e384]:
+                      - button "" [ref=e385] [cursor=pointer]:
+                        - generic [ref=e386]: 
+                      - button "" [ref=e387] [cursor=pointer]:
+                        - generic [ref=e388]: 
+                - generic [ref=e389]:
+                  - cell "Username RKbBvfYjtM" [ref=e390]:
+                    - generic [ref=e391]:
+                      - generic [ref=e392]: Username
+                      - generic [ref=e393]: RKbBvfYjtM
+                  - cell "User Role ESS" [ref=e394]:
+                    - generic [ref=e395]:
+                      - generic [ref=e396]: User Role
+                      - generic [ref=e397]: ESS
+                  - cell "Status Enabled" [ref=e398]:
+                    - generic [ref=e399]:
+                      - generic [ref=e400]: Status
+                      - generic [ref=e401]: Enabled
+            - row "Employee Name Test 138   Username TestUser138 User Role ESS Status Enabled" [ref=e403]:
+              - generic [ref=e404]:
+                - generic [ref=e405]:
+                  - cell "Employee Name Test 138" [ref=e407]:
+                    - generic [ref=e408]:
+                      - generic [ref=e409]: Employee Name
+                      - generic [ref=e410]: Test 138
+                  - cell " " [ref=e412]:
+                    - generic [ref=e413]:
+                      - button "" [ref=e414] [cursor=pointer]:
+                        - generic [ref=e415]: 
+                      - button "" [ref=e416] [cursor=pointer]:
+                        - generic [ref=e417]: 
+                - generic [ref=e418]:
+                  - cell "Username TestUser138" [ref=e419]:
+                    - generic [ref=e420]:
+                      - generic [ref=e421]: Username
+                      - generic [ref=e422]: TestUser138
+                  - cell "User Role ESS" [ref=e423]:
+                    - generic [ref=e424]:
+                      - generic [ref=e425]: User Role
+                      - generic [ref=e426]: ESS
+                  - cell "Status Enabled" [ref=e427]:
+                    - generic [ref=e428]:
+                      - generic [ref=e429]: Status
+                      - generic [ref=e430]: Enabled
+            - row "Employee Name Timothy Amiano   Username TimLewis User Role Admin Status Enabled" [ref=e432]:
+              - generic [ref=e433]:
+                - generic [ref=e434]:
+                  - cell "Employee Name Timothy Amiano" [ref=e436]:
+                    - generic [ref=e437]:
+                      - generic [ref=e438]: Employee Name
+                      - generic [ref=e439]: Timothy Amiano
+                  - cell " " [ref=e441]:
+                    - generic [ref=e442]:
+                      - button "" [ref=e443] [cursor=pointer]:
+                        - generic [ref=e444]: 
+                      - button "" [ref=e445] [cursor=pointer]:
+                        - generic [ref=e446]: 
+                - generic [ref=e447]:
+                  - cell "Username TimLewis" [ref=e448]:
+                    - generic [ref=e449]:
+                      - generic [ref=e450]: Username
+                      - generic [ref=e451]: TimLewis
+                  - cell "User Role Admin" [ref=e452]:
+                    - generic [ref=e453]:
+                      - generic [ref=e454]: User Role
+                      - generic [ref=e455]: Admin
+                  - cell "Status Enabled" [ref=e456]:
+                    - generic [ref=e457]:
+                      - generic [ref=e458]: Status
+                      - generic [ref=e459]: Enabled
+    - generic [ref=e461]:
+      - paragraph [ref=e462]: OrangeHRM OS 5.8
+      - paragraph [ref=e463]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=e464] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
