@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "orangehrm-tests": {
+      "command": "node",
+      "args": ["/home/sudais/projects/SOFTWARE-TESTING-PROJECT/orangehrm-mcp/mcp/server.js"],
+      "env": {
+        "PROJECT_ROOT": "/home/sudais/projects/SOFTWARE-TESTING-PROJECT/orangehrm-testing",
+        "JIRA_URL": "https://sudaiskatiya191.atlassian.net",
+        "JIRA_EMAIL": "sudaiskatiya191@gmail.com",
+        "JIRA_PROJECT_KEY": "SCRUM"
+      }
+    }
+  }
+}

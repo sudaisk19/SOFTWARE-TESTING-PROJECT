@@ -1,0 +1,12 @@
+# OrangeHRM Playwright E2E — Cursor Rules
+
+- Target: https://opensource-demo.orangehrmlive.com (Admin / admin123)
+- Stack: Playwright Test, Page Object Model, Allure, ESM (`import` in tests; `playwright.config.cjs` uses `require`)
+- Never hardcode employee names or static dates — use `discoverEmployee()`, `getTimestamp()`, `getFutureWorkingDate()`
+- Never use `page.waitForTimeout()` — use `waitFor`, `expect.poll`, or explicit event waits
+- Form fields: always `setInput`, `pickAutocomplete`, `pickSelect` from `utils/helpers.js` — not raw `fill()` on Vue inputs
+- Date format on demo: `yyyy-dd-mm` via `formatDateForInput` / `getFutureDate`
+- Leave type on demo: prefer `CAN - Vacation` from `fixtures/leave.json`
+- Run config: `npx playwright test` uses `playwright.config.cjs`
+- Login tests: `login-tests` project (no auth.json); all others use `storageState: ./auth.json`
+- Time tests: `time-serial` project + `test.describe.serial()` for punch in/out order
