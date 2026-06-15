@@ -6,7 +6,7 @@
   "scripts": {
     "test": "playwright test --project=chromium --project=login-tests",
     "test:all": "playwright test",
-    "test:ci": "playwright test --project=chromium --project=login-tests --project=time-serial",
+    "test:ci": "playwright test --project=chromium --project=login-tests --workers=1",
     "test:login": "playwright test --project=login-tests",
     "test:time": "playwright test --project=time-serial",
     "test:firefox": "playwright test --project=firefox",

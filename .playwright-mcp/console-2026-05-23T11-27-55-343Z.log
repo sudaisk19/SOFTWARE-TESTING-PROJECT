@@ -1,1 +1,0 @@
-[    2597ms] [ERROR] Failed to load resource: the server responded with a status of 400 () @ https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/attendance/punch-out/overlaps?date=2026-05-23&time=16:27&timezoneOffset=5:0
