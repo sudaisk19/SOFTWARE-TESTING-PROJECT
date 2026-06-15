@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { getBaseUrl, getAdminCredentials } from './config.js';
 
 /**
  * OrangeHRM demo date inputs use yyyy-dd-mm (year-day-month), not US MM/DD/YYYY.
@@ -36,11 +37,33 @@ export function groupByLabel(page, labelText) {
   return page.locator('.oxd-input-group').filter({ has: page.getByText(labelText, { exact: true }) });
 }
 
+export async function waitForFormReady(page) {
+  const blockers = page.locator('.oxd-form-loader, .oxd-loading-spinner, .oxd-overlay');
+  const count = await blockers.count();
+  if (count === 0) return;
+  for (let i = 0; i < count; i += 1) {
+    await blockers
+      .nth(i)
+      .waitFor({ state: 'hidden', timeout: 30000 })
+      .catch(() => blockers.nth(i).waitFor({ state: 'detached', timeout: 30000 }).catch(() => {}));
+  }
+}
+
 export async function clearAndFill(page, locator, value) {
-  await locator.click();
-  await locator.press('ControlOrMeta+a');
-  await locator.press('Delete');
-  await locator.fill(String(value));
+  await waitForFormReady(page);
+  await locator.scrollIntoViewIfNeeded();
+  await expect(locator).toBeVisible({ timeout: 20000 });
+  await expect(locator).toBeEnabled({ timeout: 20000 });
+
+  const text = String(value);
+  try {
+    await locator.click({ timeout: 10000 });
+    await locator.press('ControlOrMeta+a');
+    await locator.press('Delete');
+    await locator.fill(text);
+  } catch {
+    await locator.fill(text, { force: true });
+  }
 }
 
 export async function setInput(page, labelText, value) {
@@ -109,6 +132,13 @@ export async function pickAutocomplete(page, labelText, optionText) {
       await input.press('Enter');
     }
 
+    await page.keyboard.press('Escape');
+    await page
+      .locator('.oxd-autocomplete-dropdown, [role="listbox"]')
+      .first()
+      .waitFor({ state: 'hidden', timeout: 5000 })
+      .catch(() => {});
+
     const value = (await input.inputValue()).trim();
     const hasError = await autocompleteFieldHasError(group);
     lastAttempt = `query="${query}" value="${value}" hasError=${hasError}`;
@@ -139,76 +169,100 @@ export async function pickSelect(page, labelText, optionText) {
 }
 
 export async function loginAsAdmin(page) {
+  const { username, password } = getAdminCredentials();
   await page.goto('/web/index.php/auth/login', { waitUntil: 'domcontentloaded' });
-  await page.getByPlaceholder('Username').fill('Admin');
-  await page.getByPlaceholder('Password').fill('admin123');
+  await page.getByPlaceholder('Username').fill(username);
+  await page.getByPlaceholder('Password').fill(password);
   await page.getByRole('button', { name: 'Login' }).click();
   await page.waitForURL('**/dashboard**');
 }
 
 export async function discoverEmployee(page, options = {}) {
-  const BASE = 'https://opensource-demo.orangehrmlive.com';
-  if (!page.url().startsWith(BASE)) {
-    await page.goto(`${BASE}/web/index.php/dashboard/index`, { waitUntil: 'domcontentloaded' });
-  }
-  const emp = await page.evaluate(
-    async ({ base, withoutSystemUser }) => {
-    const headers = { Accept: 'application/json' };
-    const empResp = await fetch(`${base}/web/index.php/api/v2/pim/employees?limit=100&offset=0`, {
-      headers,
-    });
-    if (!empResp.ok) return null;
-    const json = await empResp.json();
-    let data = (json && json.data) || [];
-    if (!data.length) return null;
+  const BASE = getBaseUrl();
+  const maxAttempts = 4;
+  let lastError;
 
-    if (withoutSystemUser) {
-      const usersResp = await fetch(`${base}/web/index.php/api/v2/admin/users?limit=200&offset=0`, {
-        headers,
-      });
-      if (usersResp.ok) {
-        const users = ((await usersResp.json()).data) || [];
-        const linked = new Set(
-          users.map((u) => u.employee?.empNumber ?? u.empNumber).filter(Boolean)
-        );
-        data = data.filter((e) => !linked.has(e.empNumber));
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    try {
+      if (!page.url().startsWith(BASE)) {
+        await page.goto(`${BASE}/web/index.php/dashboard/index`, {
+          waitUntil: 'domcontentloaded',
+        });
       }
+      if (page.url().includes('auth/login')) {
+        await loginAsAdmin(page);
+      }
+
+      const emp = await page.evaluate(
+        async ({ base, withoutSystemUser, pickLast }) => {
+          const headers = { Accept: 'application/json' };
+          const empResp = await fetch(`${base}/web/index.php/api/v2/pim/employees?limit=100&offset=0`, {
+            headers,
+          });
+          if (!empResp.ok) return null;
+          const json = await empResp.json();
+          let data = (json && json.data) || [];
+          if (!data.length) return null;
+
+          if (withoutSystemUser) {
+            const usersResp = await fetch(`${base}/web/index.php/api/v2/admin/users?limit=200&offset=0`, {
+              headers,
+            });
+            if (usersResp.ok) {
+              const users = ((await usersResp.json()).data) || [];
+              const linked = new Set(
+                users.map((u) => u.employee?.empNumber ?? u.empNumber).filter(Boolean)
+              );
+              data = data.filter((e) => !linked.has(e.empNumber));
+            }
+          }
+
+          const isHumanName = (e) =>
+            e.firstName &&
+            e.lastName &&
+            e.firstName.length >= 3 &&
+            /^[A-Za-z][A-Za-z\s'-]*$/.test(e.firstName) &&
+            /^[A-Za-z][A-Za-z\s'-]*$/.test(e.lastName) &&
+            !/\d/.test(`${e.firstName}${e.lastName}`) &&
+            !/^[XYZ]+$/i.test(e.firstName);
+
+          const pool =
+            data.filter(isHumanName).length > 0
+              ? data.filter(isHumanName)
+              : data.filter((e) => e.firstName && e.lastName);
+          if (!pool.length) return null;
+
+          const pick = pickLast ? pool[pool.length - 1] : pool[0];
+          const fullName = [pick.firstName, pick.middleName, pick.lastName]
+            .filter(Boolean)
+            .join(' ')
+            .trim();
+
+          return {
+            firstName: pick.firstName,
+            lastName: pick.lastName || '',
+            middleName: pick.middleName || '',
+            fullName,
+            empNumber: pick.empNumber ?? pick.employeeId ?? pick.id,
+          };
+        },
+        { base: BASE, withoutSystemUser: !!options.withoutSystemUser, pickLast: !!options.pickLast }
+      );
+
+      if (emp) return emp;
+      lastError = new Error('PIM API returned no employees');
+    } catch (err) {
+      lastError = err;
     }
 
-    const isHumanName = (e) =>
-      e.firstName &&
-      e.lastName &&
-      e.firstName.length >= 3 &&
-      /^[A-Za-z][A-Za-z\s'-]*$/.test(e.firstName) &&
-      /^[A-Za-z][A-Za-z\s'-]*$/.test(e.lastName) &&
-      !/\d/.test(`${e.firstName}${e.lastName}`) &&
-      !/^[XYZ]+$/i.test(e.firstName);
-
-    const pick =
-      data.find(isHumanName) ||
-      data.find((e) => e.firstName && e.lastName && /^[A-Za-z]/.test(e.firstName)) ||
-      data[0];
-    const fullName = [pick.firstName, pick.middleName, pick.lastName]
-      .filter(Boolean)
-      .join(' ')
-      .trim();
-
-    return {
-      firstName: pick.firstName,
-      lastName: pick.lastName || '',
-      middleName: pick.middleName || '',
-      fullName,
-      empNumber: pick.empNumber ?? pick.employeeId ?? pick.id,
-    };
-  },
-    { base: BASE, withoutSystemUser: !!options.withoutSystemUser }
-  );
-  if (!emp) {
-    throw new Error(
-      'discoverEmployee: PIM API returned no employees — demo may be empty or unreachable'
-    );
+    if (attempt < maxAttempts - 1) {
+      await new Promise((r) => setTimeout(r, 2500 * (attempt + 1)));
+    }
   }
-  return emp;
+
+  throw new Error(
+    `discoverEmployee: PIM API returned no employees — demo may be empty or unreachable (${lastError?.message || 'unknown'})`
+  );
 }
 
 export async function waitForToast(page, expectedText, options = {}) {

@@ -1,29 +1,32 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
-
-const BASE_URL = 'https://opensource-demo.orangehrmlive.com';
+import { getBaseUrl, getAdminCredentials } from '../utils/config.js';
+import logger from '../utils/logger.js';
 
 export default async function globalSetup() {
+  const baseUrl = getBaseUrl();
+  const { username, password } = getAdminCredentials();
+
   const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({ baseURL: BASE_URL });
+  const context = await browser.newContext({ baseURL: baseUrl });
   const page = await context.newPage();
 
   try {
     let lastErr;
     for (let attempt = 0; attempt < 4; attempt += 1) {
       try {
-        await page.goto(`${BASE_URL}/web/index.php/auth/login`, {
+        await page.goto(`${baseUrl}/web/index.php/auth/login`, {
           waitUntil: 'commit',
           timeout: 60000,
         });
         await page.getByPlaceholder('Username').waitFor({ state: 'visible', timeout: 30000 });
-        await page.getByPlaceholder('Username').fill('Admin');
-        await page.getByPlaceholder('Password').fill('admin123');
+        await page.getByPlaceholder('Username').fill(username);
+        await page.getByPlaceholder('Password').fill(password);
         await page.getByRole('button', { name: 'Login' }).click();
         await page.waitForURL('**/dashboard**', { timeout: 20000 });
         await context.storageState({ path: './auth.json' });
-        console.log('[globalSetup] auth.json saved — login successful');
+        logger.info('[globalSetup] auth.json saved — login successful');
         lastErr = null;
         break;
       } catch (e) {
@@ -48,7 +51,7 @@ export default async function globalSetup() {
   }
   const envProps = [
     'App=OrangeHRM OS Demo',
-    'URL=https://opensource-demo.orangehrmlive.com',
+    `URL=${baseUrl}`,
     'Framework=Playwright',
     `Node=${process.version}`,
     `Env=${process.env.CI ? 'ci' : 'local'}`,

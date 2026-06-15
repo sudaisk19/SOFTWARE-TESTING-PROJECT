@@ -1,4 +1,12 @@
 {
+  "valid": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "invalid": {
+    "username": "Admin",
+    "password": "WrongPass999"
+  },
   "newUser": {
     "username": "tc_ess_user_AUTO",
     "password": "Test@9876!",

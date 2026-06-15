@@ -1,0 +1,6 @@
+node_modules/
+auth.json
+logs/
+test-results/
+playwright-report/
+.env

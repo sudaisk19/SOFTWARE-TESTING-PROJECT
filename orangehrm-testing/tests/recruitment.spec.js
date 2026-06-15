@@ -1,19 +1,21 @@
-import { test, expect } from '@playwright/test';
-import { setAllureLabels, attachErrorDetails } from '../utils/allureHelper.js';
-import { captureAfterEach } from '../utils/screenshotHelper.js';
+import { test, expect } from '../fixtures/testSetup.js';
+import { setAllureLabels } from '../utils/allureHelper.js';
+import { loadTestData } from '../utils/dataUtil.js';
 import { RecruitmentPage } from '../pages/RecruitmentPage.js';
 import { discoverEmployee, getTimestamp } from '../utils/helpers.js';
-import recruitment from '../fixtures/recruitment.json' assert { type: 'json' };
+
+const recruitment = loadTestData('recruitment');
 
 test.describe.serial('Recruitment Module', () => {
   const sharedData = {};
 
-  test.beforeAll(async ({ browser }, workerInfo) => {
-    console.log(`[beforeAll] ${workerInfo.project.name} worker ${workerInfo.workerIndex}`);
-    const context = await browser.newContext({ storageState: './auth.json' });
-    const page = await context.newPage();
-    sharedData.employee = await discoverEmployee(page);
-    await context.close();
+  test.beforeAll(async ({ browser }) => {
+    await test.step('Discover hiring manager employee', async () => {
+      const context = await browser.newContext({ storageState: './auth.json' });
+      const page = await context.newPage();
+      sharedData.employee = await discoverEmployee(page);
+      await context.close();
+    });
   });
 
   test.beforeEach(async ({ page }, testInfo) => {
@@ -24,20 +26,6 @@ test.describe.serial('Recruitment Module', () => {
       module: 'Recruitment',
       tcId: testInfo.title.match(/TC\d+/)?.[0] || 'TC',
     });
-    testInfo.annotations.push({
-      type: 'TC-ID',
-      description: testInfo.title.match(/TC\d+/)?.[0] || '',
-    });
-  });
-
-  test.afterEach(async ({ page }, testInfo) => {
-    await captureAfterEach(page, testInfo);
-    await attachErrorDetails(testInfo);
-    console.log(`[${testInfo.status?.toUpperCase()}] ${testInfo.title} — ${testInfo.duration}ms`);
-  });
-
-  test.afterAll(async ({}, workerInfo) => {
-    console.log(`[afterAll] worker ${workerInfo.workerIndex} complete`);
   });
 
   test('TC015 — create vacancy with title and hiring manager appears in list', async ({
@@ -46,39 +34,55 @@ test.describe.serial('Recruitment Module', () => {
     setAllureLabels(testInfo, { severity: 'normal', tcId: 'TC015' });
     const recruitmentPage = new RecruitmentPage(page);
     sharedData.vacancyTitle = `${recruitment.vacancy.titlePrefix}${getTimestamp()}`;
-    await recruitmentPage.addVacancy({
-      title: sharedData.vacancyTitle,
-      hiringManager: sharedData.employee.fullName,
-      numPositions: recruitment.vacancy.numPositions,
+
+    await test.step('Create job vacancy', async () => {
+      await recruitmentPage.addVacancy({
+        title: sharedData.vacancyTitle,
+        hiringManager: sharedData.employee.fullName,
+        numPositions: recruitment.vacancy.numPositions,
+      });
     });
-    await recruitmentPage.assertVacancyInList(sharedData.vacancyTitle);
+    await test.step('Verify vacancy appears in list', async () => {
+      await recruitmentPage.assertVacancyInList(sharedData.vacancyTitle);
+    });
   });
 
   test('TC016 — add candidate to vacancy creates application record', async ({ page }, testInfo) => {
     setAllureLabels(testInfo, { severity: 'normal', tcId: 'TC016' });
     const recruitmentPage = new RecruitmentPage(page);
     const lastName = `TC016${getTimestamp().slice(-4)}`;
-    sharedData.candidateId = await recruitmentPage.addCandidate({
-      firstName: recruitment.candidate.firstName,
-      lastName,
-      vacancy: sharedData.vacancyTitle,
-      email: `${recruitment.candidate.emailPrefix}.${getTimestamp()}@example.com`,
+
+    await test.step('Add candidate to vacancy', async () => {
+      sharedData.candidateId = await recruitmentPage.addCandidate({
+        firstName: recruitment.candidate.firstName,
+        lastName,
+        vacancy: sharedData.vacancyTitle,
+        email: `${recruitment.candidate.emailPrefix}.${getTimestamp()}@example.com`,
+      });
     });
-    sharedData.candidateLastName = lastName;
-    sharedData.candidateName = new RegExp(
-      `${recruitment.candidate.firstName}.*${lastName}`,
-      'i'
-    );
+    await test.step('Store candidate details for next test', async () => {
+      sharedData.candidateLastName = lastName;
+      sharedData.candidateName = new RegExp(
+        `${recruitment.candidate.firstName}.*${lastName}`,
+        'i'
+      );
+      expect(sharedData.candidateId).toBeTruthy();
+    });
   });
 
   test('TC017 — shortlisting a candidate updates their stage status', async ({ page }, testInfo) => {
     setAllureLabels(testInfo, { severity: 'normal', tcId: 'TC017' });
     const recruitmentPage = new RecruitmentPage(page);
-    await recruitmentPage.shortlistCandidate(sharedData.candidateId);
-    await recruitmentPage.assertCandidateStatus(
-      sharedData.candidateName,
-      'Shortlisted',
-      sharedData.candidateId
-    );
+
+    await test.step('Shortlist candidate', async () => {
+      await recruitmentPage.shortlistCandidate(sharedData.candidateId);
+    });
+    await test.step('Verify candidate status is Shortlisted', async () => {
+      await recruitmentPage.assertCandidateStatus(
+        sharedData.candidateName,
+        'Shortlisted',
+        sharedData.candidateId
+      );
+    });
   });
 });

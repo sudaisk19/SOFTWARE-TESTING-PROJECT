@@ -6,8 +6,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : 1,
-  timeout: 60_000,
-  expect: { timeout: 15_000 },
+  timeout: 90_000,
+  expect: { timeout: 20_000 },
 
   reporter: [
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
@@ -41,8 +41,8 @@ export default defineConfig({
     timezoneId: 'Asia/Karachi',
   },
 
-  globalSetup: './hooks/globalSetup.js',
-  globalTeardown: './hooks/globalTeardown.js',
+  globalSetup: './fixtures/globalSetup.js',
+  globalTeardown: './fixtures/globalTeardown.js',
 
   projects: [
     {

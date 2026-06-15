@@ -1,41 +1,50 @@
 import { expect } from '@playwright/test';
-import { groupByLabel, waitForToast } from '../utils/helpers.js';
+import { groupByLabel, waitForToast, loginAsAdmin } from '../utils/helpers.js';
+import { getBaseUrl } from '../utils/config.js';
+import { step } from '../utils/stepUtil.js';
 
 export class BasePage {
   constructor(page) {
     this.page = page;
-    this.baseUrl = 'https://opensource-demo.orangehrmlive.com';
+    this.baseUrl = getBaseUrl();
+  }
+
+  step(title, body) {
+    return step(title, body);
   }
 
   async navigate(path) {
-    const url = `${this.baseUrl}${path}`;
-    const maxAttempts = 4;
-    let lastError;
+    return this.step(`Navigate to ${path}`, async () => {
+      const url = `${this.baseUrl}${path}`;
+      const maxAttempts = 4;
+      let lastError;
 
-    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-      try {
-        const response = await this.page.goto(url, {
-          waitUntil: 'domcontentloaded',
-          timeout: 45000,
-        });
-        const status = response?.status() ?? 0;
-        if (status >= 400 && status < 600) {
-          throw new Error(`HTTP ${status} for ${url}`);
-        }
-        if (!path.includes('auth/login') && this.page.url().includes('auth/login')) {
-          throw new Error(`Session expired while navigating to ${path}`);
-        }
-        await this.waitForSpinner();
-        return;
-      } catch (err) {
-        lastError = err;
-        if (attempt < maxAttempts - 1) {
-          await new Promise((resolve) => setTimeout(resolve, 2500 * (attempt + 1)));
+      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+        try {
+          const response = await this.page.goto(url, {
+            waitUntil: 'domcontentloaded',
+            timeout: 45000,
+          });
+          const status = response?.status() ?? 0;
+          if (status >= 400 && status < 600) {
+            throw new Error(`HTTP ${status} for ${url}`);
+          }
+          if (!path.includes('auth/login') && this.page.url().includes('auth/login')) {
+            await loginAsAdmin(this.page);
+            continue;
+          }
+          await this.waitForSpinner();
+          return;
+        } catch (err) {
+          lastError = err;
+          if (attempt < maxAttempts - 1) {
+            await new Promise((resolve) => setTimeout(resolve, 2500 * (attempt + 1)));
+          }
         }
       }
-    }
 
-    throw lastError;
+      throw lastError;
+    });
   }
 
   async waitForToast(expectedText) {
@@ -53,9 +62,13 @@ export class BasePage {
   }
 
   async waitForSpinner() {
-    const spinner = this.page.locator('.oxd-loading-spinner');
-    if (await spinner.count()) {
-      await spinner.first().waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+    const blockers = this.page.locator('.oxd-loading-spinner, .oxd-form-loader, .oxd-overlay');
+    const count = await blockers.count();
+    for (let i = 0; i < count; i += 1) {
+      await blockers
+        .nth(i)
+        .waitFor({ state: 'hidden', timeout: 30000 })
+        .catch(() => blockers.nth(i).waitFor({ state: 'detached', timeout: 30000 }).catch(() => {}));
     }
   }
 

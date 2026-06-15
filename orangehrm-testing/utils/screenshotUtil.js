@@ -15,12 +15,11 @@ function isSkippedTest(testInfo) {
 
 /**
  * Captures a full-page screenshot after every test (pass or fail) for Allure + Playwright reports.
- * Call from test.afterEach().
  */
 export async function captureAfterEach(page, testInfo) {
   if (isSkippedTest(testInfo)) return;
   if (!page || page.isClosed()) {
-    console.warn(`[screenshotHelper] Skip screenshot — page closed: ${testInfo.title}`);
+    console.warn(`[screenshotUtil] Skip screenshot — page closed: ${testInfo.title}`);
     return;
   }
 
@@ -40,16 +39,12 @@ export async function captureAfterEach(page, testInfo) {
       contentType: 'image/png',
       fileExtension: 'png',
     });
-
-    console.log(
-      `[screenshotHelper] Captured ${failed ? 'failure' : 'pass'} screenshot for: ${testInfo.title}`
-    );
   } catch (e) {
-    console.warn('[screenshotHelper] Could not capture screenshot:', e.message);
+    console.warn('[screenshotUtil] Could not capture screenshot:', e.message);
   }
 }
 
-/** @deprecated Use captureAfterEach — kept for older imports */
+/** @deprecated Use captureAfterEach */
 export async function captureOnFailure(page, testInfo) {
   return captureAfterEach(page, testInfo);
 }
@@ -63,6 +58,6 @@ export async function captureNamed(page, testInfo, name) {
       fileExtension: 'png',
     });
   } catch (e) {
-    console.warn('[screenshotHelper] Could not capture named screenshot:', e.message);
+    console.warn('[screenshotUtil] Could not capture named screenshot:', e.message);
   }
 }

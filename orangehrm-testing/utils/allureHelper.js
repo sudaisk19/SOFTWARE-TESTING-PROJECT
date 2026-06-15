@@ -28,11 +28,16 @@ export async function attachErrorDetails(testInfo) {
   }
 }
 
-export async function attachFixtureData(testInfo, data, label = 'fixture-data') {
+export async function attachTestData(testInfo, data, label = 'test-data') {
   await testInfo.attach(label, {
     body: JSON.stringify(data, null, 2),
     contentType: 'application/json',
   });
+}
+
+/** @deprecated Use attachTestData */
+export async function attachFixtureData(testInfo, data, label = 'test-data') {
+  return attachTestData(testInfo, data, label);
 }
 
 export async function addAllureStep(name, fn) {

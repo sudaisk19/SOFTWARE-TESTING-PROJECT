@@ -6,5 +6,9 @@
   },
   "edit": {
     "updatedFirstName": "EditedFirst"
+  },
+  "deleteTemp": {
+    "firstName": "TempDel",
+    "lastNamePrefix": "Emp"
   }
 }
